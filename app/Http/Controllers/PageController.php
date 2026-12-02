@@ -10,4 +10,14 @@ class PageController extends Controller
     {
         return view('home');
     }
+
+    public function admissions()
+    {
+        return view('admissions');
+    }
+
+    public function social()
+    {
+        return view('social');
+    }
 }
