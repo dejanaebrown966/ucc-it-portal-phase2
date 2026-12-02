@@ -50,3 +50,5 @@ h1, h2, h3 { color:var(--navy); }
 .email-fab:hover { opacity:.9; }
 
 .staff-card p { overflow-wrap: anywhere; }
+
+.data-table td a { white-space: nowrap; }

@@ -32,7 +32,7 @@ class CourseSeeder extends Seeder
 
             [
                 'code' => 'ITT200',
-                'name' => 'Objected Oriented Programming Design using C++',
+                'name' => 'Object Oriented Programming Design using C++',
                 'credits' => 3,
                 'prerequisites' => 'ITT103 Programming Techniques',
                 'description' => 'This course introduces the principles of object-oriented programming (OOP) using C++, focusing on software design and development through classes, objects, inheritance, polymorphism, encapsulation, and abstraction. Student will gain practical experience in designing, implementing, testing, and debugging applications while applying objecct-oriented design techniques to solve real-world problems.',
