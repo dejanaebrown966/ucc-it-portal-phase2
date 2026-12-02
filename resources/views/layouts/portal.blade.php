@@ -46,7 +46,7 @@
 </footer>
 
 <a class="email-fab"
-    href="mailto{{ config('portal.hod_email') }}?subject=Enquiry%20from%20the%20UCC%20IT%20Portal"
+    href="mailto:{{ config('portal.hod_email') }}?subject=Enquiry%20from%20the%20UCC%20IT%20Portal"
     aria-label="Email the Head of Department"
     title="Email the Head of Department">&#9993;</a>
 

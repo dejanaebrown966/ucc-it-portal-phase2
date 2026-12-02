@@ -36,7 +36,8 @@ h1, h2, h3 { color:var(--navy); }
 
 .form-group { margin-bottom:16px; }
 .form-group label { display:block; font-weight:bold; margin-bottom:4px; }
-.form-group input, .form-group textarea { width:100%; padding:10px; border:1px solid var(--boarder); border-radius:4px; font-size:1rem; font-family:inherit; }
+.form-group input, .form-group textarea { width:100%; padding:10px; border:1px solid #8a97a6; border-radius:4px; background:#fff; color:var(--text); font-size:1rem; font-family:inherit; }
+.form-group input:focus, .form-group textarea:focus { outline:2px solid var(--gold); border-color:var(--navy); }
 .error { color:#b00020; font-size:.9rem; margin:4px 0 0; }
 .alert-success { background:#e3f6e8; border:1px solid #9bd5aa; color:#1b5e20; padding:12px; border-radius:6px; margin-bottom:16px; }
 
