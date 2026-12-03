@@ -6,6 +6,8 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\StaffDirectoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CourseController as AdminCourseController;
+use App\Http\Controllers\Admin\StaffController as AdminStaffController;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/staff', [StaffDirectoryController::class, 'index'])->name('staff.index');
@@ -25,6 +27,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// Admin routes
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+
+    // Courses
+    Route::resource('courses', AdminCourseController::class);
+
+    // Staff
+    Route::get('/staff', [AdminStaffController::class, 'index'])->name('staff.index');
+    Route::post('/staff', [AdminStaffController::class, 'store'])->name('staff.store');
+    Route::delete('/staff/{staff}', [AdminStaffController::class, 'destroy'])->name('staff.destroy');
+
 });
 
 require __DIR__.'/auth.php';
