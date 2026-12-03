@@ -22,7 +22,7 @@ class StaffSeeder extends Seeder
             ['name' => 'Dr. Michael Johnson', 'position' => 'Lecturer', 'phone' => '876-555-0103', 'email' => 'michael@faculty.ucc.edu.jm', 'photo' => 'staff3.jpg'],
             ['name' => 'Prof. Natasha Grant', 'position' => 'Lecturer', 'phone' => '876-555-0104', 'email' => 'nagrant@faculty.ucc.edu.jm', 'photo' => 'staff4.jpg'],
             ['name' => 'Mr. Abberdeen Blake', 'position' => 'Program Coordinator', 'phone' => '876-555-0105', 'email' => 'ablake1@itprogrcoordinator.ucc.edu.jm', 'photo' => 'staff5.jpg'],
-            ['name' => 'Mrs. Sabina Anderson', 'position' => 'IT Help Desk Technician', 'phone' => '876-555-0106', 'email' => 'sanderson@ithelpdesk@ucc.edu.jm', 'photo' => 'staff6.jpg'],
+            ['name' => 'Mrs. Sabina Anderson', 'position' => 'IT Help Desk Technician', 'phone' => '876-555-0106', 'email' => 'sanderson@ithelpdesk.ucc.edu.jm', 'photo' => 'staff6.jpg'],
         ];
 
         foreach ($staff as $member) {
