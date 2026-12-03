@@ -1,4 +1,3 @@
-
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -33,8 +32,7 @@
 
                     <div class="mb-4">
                         <label class="block font-medium mb-1">Name</label>
-                        <input type="text" name="name"
-                               value="{{ old('name') }}"
+                        <input type="text" name="name" value="{{ old('name') }}"
                                class="w-full border-gray-300 rounded-md">
                         @error('name')
                             <p class="text-red-600 text-sm">{{ $message }}</p>
@@ -43,8 +41,7 @@
 
                     <div class="mb-4">
                         <label class="block font-medium mb-1">Position</label>
-                        <input type="text" name="position"
-                               value="{{ old('position') }}"
+                        <input type="text" name="position" value="{{ old('position') }}"
                                class="w-full border-gray-300 rounded-md">
                         @error('position')
                             <p class="text-red-600 text-sm">{{ $message }}</p>
@@ -53,8 +50,7 @@
 
                     <div class="mb-4">
                         <label class="block font-medium mb-1">Phone</label>
-                        <input type="text" name="phone"
-                               value="{{ old('phone') }}"
+                        <input type="text" name="phone" value="{{ old('phone') }}"
                                class="w-full border-gray-300 rounded-md">
                         @error('phone')
                             <p class="text-red-600 text-sm">{{ $message }}</p>
@@ -63,8 +59,7 @@
 
                     <div class="mb-4">
                         <label class="block font-medium mb-1">Email</label>
-                        <input type="email" name="email"
-                               value="{{ old('email') }}"
+                        <input type="email" name="email" value="{{ old('email') }}"
                                class="w-full border-gray-300 rounded-md">
                         @error('email')
                             <p class="text-red-600 text-sm">{{ $message }}</p>
@@ -113,34 +108,30 @@
                                              class="w-16 h-16 object-cover rounded">
                                     </td>
 
-                                    <td class="border p-3">
-                                        {{ $member->name }}
-                                    </td>
+                                    <td class="border p-3">{{ $member->name }}</td>
+                                    <td class="border p-3">{{ $member->position }}</td>
+                                    <td class="border p-3">{{ $member->phone }}</td>
+                                    <td class="border p-3">{{ $member->email }}</td>
 
                                     <td class="border p-3">
-                                        {{ $member->position }}
-                                    </td>
+                                        <div class="flex gap-3">
+                                            <a href="{{ route('admin.staff.edit', $member->id) }}"
+                                               class="text-blue-600 hover:underline">
+                                                Edit
+                                            </a>
 
-                                    <td class="border p-3">
-                                        {{ $member->phone }}
-                                    </td>
+                                            <form method="POST"
+                                                  action="{{ route('admin.staff.destroy', $member->id) }}"
+                                                  onsubmit="return confirm('Are you sure you want to delete this staff member?');">
+                                                @csrf
+                                                @method('DELETE')
 
-                                    <td class="border p-3">
-                                        {{ $member->email }}
-                                    </td>
-
-                                    <td class="border p-3">
-                                        <form method="POST"
-                                              action="{{ route('admin.staff.destroy', $member->id) }}"
-                                              onsubmit="return confirm('Are you sure you want to delete this staff member?');">
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit"
-                                                    class="text-red-600 hover:underline">
-                                                Delete
-                                            </button>
-                                        </form>
+                                                <button type="submit"
+                                                        class="text-red-600 hover:underline">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty
@@ -156,7 +147,7 @@
                 </div>
 
             </div>
-
         </div>
     </div>
 </x-app-layout>
+

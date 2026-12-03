@@ -42,11 +42,12 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     // Staff
     Route::get('/staff', [AdminStaffController::class, 'index'])->name('staff.index');
     Route::post('/staff', [AdminStaffController::class, 'store'])->name('staff.store');
+    Route::get('/staff/{staff}/edit', [AdminStaffController::class, 'edit'])->name('staff.edit');
+    Route::put('/staff/{staff}', [AdminStaffController::class, 'update'])->name('staff.update');
     Route::delete('/staff/{staff}', [AdminStaffController::class, 'destroy'])->name('staff.destroy');
 
     // Contact HOD Messages
     Route::get('/messages', [AdminMessageController::class, 'index'])->name('messages.index');
-
 });
 
 require __DIR__.'/auth.php';
