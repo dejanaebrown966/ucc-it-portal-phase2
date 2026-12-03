@@ -26,7 +26,7 @@ class CourseSeeder extends Seeder
                 'code' => 'ITT107',
                 'name' => 'Computer Information Essentials',
                 'credits' => 3,
-                'prerequisites' => 'none',
+                'prerequisites' => 'None',
                 'description' => 'This introductory course provided a foundational understanding of Information Technology, covering basic computer components, workstation setup, software installation, network connectivity, compatibility issues, and cybersecurity fundamentals. The pratical component offered hands-on experience with office productivity tools and basic workstation setup.',
             ],
 

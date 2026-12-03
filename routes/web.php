@@ -7,16 +7,17 @@ use App\Http\Controllers\StaffDirectoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+// ===== PUBLIC SITE (Phase 2, items 1-3) ====
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/staff', [StaffDirectoryController::class, 'index'])->name('staff.index');
 Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
 Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
-Route::get('admissions', [PageController::class, 'admissions'])->name('admissions');
+Route::get('/admissions', [PageController::class, 'admissions'])->name('admissions');
 Route::get('/social', [PageController::class, 'social'])->name('social');
 Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
-
+// ===== BREEZE LOGIN ROUTES =====
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
