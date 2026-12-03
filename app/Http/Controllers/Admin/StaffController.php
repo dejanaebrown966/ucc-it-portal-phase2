@@ -32,11 +32,36 @@ class StaffController extends Controller
             ->with('success', 'Staff member added successfully.');
     }
 
-    // Delete a staff member
-    public function destroy(string $id)
+    // Show the edit form
+    public function edit(Staff $staff)
     {
-        $staff = Staff::findOrFail($id);
+        return view('admin.edit-staff', compact('staff'));
+    }
 
+    // Update a staff member
+    public function update(StaffRequest $request, Staff $staff)
+    {
+        $data = $request->validated();
+
+        if ($request->hasFile('photo')) {
+            $oldPhoto = $staff->photo;
+
+            $data['photo'] = $request->file('photo')->store('staff', 'public');
+
+            if ($oldPhoto) {
+                Storage::disk('public')->delete($oldPhoto);
+            }
+        }
+
+        $staff->update($data);
+
+        return redirect()->route('admin.staff.index')
+            ->with('success', 'Staff member updated successfully.');
+    }
+
+    // Delete a staff member
+    public function destroy(Staff $staff)
+    {
         if ($staff->photo) {
             Storage::disk('public')->delete($staff->photo);
         }
