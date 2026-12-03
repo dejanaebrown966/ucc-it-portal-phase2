@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-wdith, initial-scale=1">
     <title>@yield('title', 'Home') | {{ config('app.name') }}</title>
-    {{-- PWA --}}
+    @PwaHead
     <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
 </head>
 <body>
@@ -50,5 +50,6 @@
     aria-label="Email the Head of Department"
     title="Email the Head of Department">&#9993;</a>
 
+@RegisterServiceWorkerScript
 </body>
 </html>
