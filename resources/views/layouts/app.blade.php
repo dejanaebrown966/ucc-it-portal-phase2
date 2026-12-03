@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -8,8 +7,7 @@
 
         <title>{{ config('app.name', 'UCC IT Portal') }}</title>
 
-        <link rel="manifest" href="{{ asset('manifest.json') }}">
-        <meta name="theme-color" content="#003366">
+        @PwaHead
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -35,12 +33,7 @@
             </main>
         </div>
 
-        <script>
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function () {
-                    navigator.serviceWorker.register('/sw.js');
-                });
-            }
-        </script>
+        @RegisterServiceWorkerScript
     </body>
 </html>
+
