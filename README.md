@@ -39,6 +39,9 @@ Requirements: PHP 8.2+, Composer, MYSQL(XAMPP), Git.
     '''
     composer install
     '''
+    npm install
+    npm build
+    '''
 3. Copy the environment file and generate the app key:
     '''
     copy .env.example env
