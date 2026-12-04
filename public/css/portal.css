@@ -47,7 +47,7 @@ h1, h2, h3 { color:var(--navy); }
 .site-footer { background:var(--navy); color:#fff; text-align:center; padding:16px 0; }
 .site-footer a { color:var(--gold); }
 
-.email-fab { position:fixed; right:20px; bottom:20px; width:56px; height:56px; border-radius:50%; background:var(--gold); color:var(--navy); font-size:1.6rem; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 10px rgba(0,0,0,.3); z-index:1000; }
+.email-fab { position:fixed; right:20px; bottom:100px; width:56px; height:56px; border-radius:50%; background:var(--gold); color:var(--navy); font-size:1.6rem; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 4px 10px rgba(0,0,0,.3); z-index:1000; }
 .email-fab:hover { opacity:.9; }
 
 .staff-card p { overflow-wrap: anywhere; }
